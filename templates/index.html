@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My To-Do List</h1>
+            <p>Organize your day, one task at a time!</p>
+        </header>
+
+        <form action="/add" method="POST" class="task-form">
+            <input type="text" name="title"
+                   placeholder="Enter a new task..."
+                   required>
+            <button type="submit">+ Add Task</button>
+        </form>
+
+        <div class="task-list">
+            <h2>My Tasks</h2>
+
+            {% if tasks %}
+                {% for task in tasks %}
+                    <div class="task">
+                        <span class="{% if task['completed'] %}completed{% endif %}">
+                            {{ task['title'] }}
+                        </span>
+
+                        <div class="actions">
+                            <a href="/toggle/{{ task['id'] }}" class="complete-btn">
+                                {% if task['completed'] %}Undo{% else %}Complete{% endif %}
+                            </a>
+
+                            <a href="/delete/{{ task['id'] }}" class="delete-btn">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No tasks yet. Add your first task!</p>
+            {% endif %}
+        </div>
+
+        <footer>
+            <p>Stay Organized. Stay Productive.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
